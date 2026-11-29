@@ -89,5 +89,5 @@ jobs:
           EOF
           xcodebuild -exportArchive -archivePath build/MusicMouse.xcarchive \
             -exportPath build/export -exportOptionsPlist ExportOptions.plist
-          xcrun altool --upload-app -f build/export/MusicMouse.ipa \
+          ls -la build/export/; xcrun altool --upload-app -f build/export/*.ipa \
             -u "$APPLE_ID" -p "$APP_SPECIFIC_PASSWORD" -t ios
