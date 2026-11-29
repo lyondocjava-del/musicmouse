@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
 	<key>application-identifier</key>
-	<string>F5CF2SAH5B.com.docjava.musicmouse</string>
+	<string>Y7A646FZ5K.com.docjava.musicmouse</string>
 	<key>com.apple.developer.team-identifier</key>
-	<string>F5CF2SAH5B</string>
+	<string>Y7A646FZ5K</string>
 	<key>get-task-allow</key>
 	<true/>
 	<key>keychain-access-groups</key>
 	<array>
-		<string>F5CF2SAH5B.com.docjava.musicmouse</string>
+		<string>Y7A646FZ5K.com.docjava.musicmouse</string>
 	</array>
 </dict>
 </plist>

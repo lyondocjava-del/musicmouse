@@ -83,7 +83,7 @@ jobs:
             <key>signingStyle</key><string>manual</string>
             <key>teamID</key><string>$DIST_TEAM_ID</string>
             <key>provisioningProfiles</key><dict>
-              <key>com.docjava.musicmouse</key><string>$DIST_PROFILE_UUID</string>
+              <key>com.docjava.docjavamouse</key><string>$DIST_PROFILE_UUID</string>
             </dict>
           </dict></plist>
           EOF
