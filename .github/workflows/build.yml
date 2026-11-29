@@ -50,9 +50,9 @@ jobs:
       #   DIST_PROVISIONING_PROFILE            (App Store distribution profile)
       #   DIST_TEAM_ID                         (paid-team 10-char ID, e.g. GCS3W3G87A)
       #   APPLE_ID, APP_SPECIFIC_PASSWORD      (already set)
-      # Then flip `if: false` to `if: true` and the archive/upload runs on every push.
+      # Then flip `if: true` to `if: true` and the archive/upload runs on every push.
       - name: Archive + upload to App Store Connect
-        if: false
+        if: true
         env:
           DIST_CERT_P12: ${{ secrets.DIST_CERT_P12 }}
           DIST_CERT_P12_PASSWORD: ${{ secrets.DIST_CERT_P12_PASSWORD }}
