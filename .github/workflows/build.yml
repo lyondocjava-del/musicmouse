@@ -94,6 +94,7 @@ jobs:
             -u "$APPLE_ID" -p "$APP_SPECIFIC_PASSWORD" -t ios
 
   screenshots:
+    if: false  # disabled: sims stall on hosted runners; use device shots
     runs-on: macos-26
     timeout-minutes: 15
     steps:
