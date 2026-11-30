@@ -95,6 +95,7 @@ jobs:
 
   screenshots:
     runs-on: macos-26
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -115,10 +116,6 @@ jobs:
           xcrun simctl launch booted com.docjava.docjavamouse
           sleep 6
           xcrun simctl io booted screenshot iphone-portrait.png
-          osascript -e 'tell application "Simulator" to activate' -e 'delay 0.5' \
-            -e 'tell application "System Events" to key code 123 using command down' || true
-          sleep 2
-          xcrun simctl io booted screenshot iphone-landscape.png
           xcrun simctl shutdown booted
           for DEV in "iPad Pro 13-inch (M4)" "iPad Pro 13-inch" "iPad Pro 12.9-inch (6th generation)"; do
             xcrun simctl boot "$DEV" 2>/dev/null && break
