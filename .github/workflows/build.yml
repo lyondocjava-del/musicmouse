@@ -62,6 +62,7 @@ jobs:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APP_SPECIFIC_PASSWORD: ${{ secrets.APP_SPECIFIC_PASSWORD }}
         run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" Info.plist
           echo "$DIST_CERT_P12" | base64 --decode > /tmp/dist.p12
           echo "$DIST_PROVISIONING_PROFILE" | base64 --decode \
             > /tmp/dist.mobileprovision
