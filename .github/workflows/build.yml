@@ -108,22 +108,21 @@ jobs:
       - name: Screenshot iPhone + iPad
         run: |
           APP=$(find build/sdd -name "*.app" -type d | head -1)
-          for DEV in "iPhone 17 Pro Max" "iPhone 16 Pro Max" "iPhone 15 Pro Max"; do
-            xcrun simctl boot "$DEV" 2>/dev/null && break
-          done
-          open -a Simulator; sleep 6
+          IPHONE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; names=[x['name'] for v in d.values() for x in v if x['name'].startswith('iPhone') and x['isAvailable']]; pick=[n for n in names if 'Pro Max' in n] or names; print(sorted(pick)[-1])")
+          IPAD=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; names=[x['name'] for v in d.values() for x in v if x['name'].startswith('iPad') and x['isAvailable']]; pick=[n for n in names if 'Pro' in n and '13' in n] or [n for n in names if 'Pro' in n] or names; print(sorted(pick)[-1])")
+          echo "iPhone sim: $IPHONE"; echo "iPad sim: $IPAD"
+          xcrun simctl boot "$IPHONE"
+          sleep 20
           xcrun simctl install booted "$APP"
           xcrun simctl launch booted com.docjava.docjavamouse
-          sleep 6
+          sleep 8
           xcrun simctl io booted screenshot iphone-portrait.png
           xcrun simctl shutdown booted
-          for DEV in "iPad Pro 13-inch (M4)" "iPad Pro 13-inch" "iPad Pro 12.9-inch (6th generation)"; do
-            xcrun simctl boot "$DEV" 2>/dev/null && break
-          done
-          open -a Simulator; sleep 6
+          xcrun simctl boot "$IPAD"
+          sleep 20
           xcrun simctl install booted "$APP"
           xcrun simctl launch booted com.docjava.docjavamouse
-          sleep 6
+          sleep 8
           xcrun simctl io booted screenshot ipad.png
           xcrun simctl shutdown booted
 
